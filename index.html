@@ -55,6 +55,10 @@
                         <option value="inne">Inne</option>
                     </select>
                 </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="dataOperacji" class="form-label">Data operacji</label>
+                    <input type="date" id="dataOperacji" class="form-control" required>
+                </div>
             </div>
 
             <button type="submit" id="zapiszOperacje" class="btn btn-primary">
@@ -115,7 +119,18 @@
                     <option value="malejaco">Od największej kwoty</option>
                 </select>
             </div>
-        </div>
+            <div class="col-auto">
+            <label for="filtrMiesiaca" class="form-label">Miesiąc</label>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <input type="month" id="filtrMiesiaca" class="form-control form-control-sm w-auto">
+
+                    <button type="button" id="wyczyscMiesiac" class="btn btn-outline-secondary btn-sm">
+                            Wszystkie miesiące
+                    </button>
+                </div>
+            </div>
+    </div>
 
         <div class="table-responsive">
             <table class="table table-striped">
@@ -124,6 +139,7 @@
                         <th>Opis</th>
                         <th>Kategoria</th>
                         <th>Kwota</th>
+                        <th>Data</th>
                         <th>Akcje</th>
                     </tr>
                 </thead>

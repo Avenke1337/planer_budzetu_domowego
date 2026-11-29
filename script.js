@@ -3,6 +3,25 @@ $(function() {
     let nastepneId = 1;
     let edytowanaOperacja = null;
 
+    function dzisiejszaData() {
+        let dzisiaj = new Date();
+        let rok = dzisiaj.getFullYear();
+        let miesiac = String(dzisiaj.getMonth() + 1).padStart(2, '0');
+        let dzien = String(dzisiaj.getDate()).padStart(2, '0');
+
+        return rok + '-' + miesiac + '-' + dzien;
+    }
+
+    function pasujeDoMiesiaca(operacja) {
+        let miesiac = $('#filtrMiesiaca').val();
+
+        if (miesiac === '') {
+            return true;
+        }
+
+        return Boolean(operacja.data) && operacja.data.slice(0, 7) === miesiac;
+    }
+
 
     //zapisywanie w localstorage
 
@@ -49,6 +68,7 @@ $(function() {
     function zakonczEdycje() {
         edytowanaOperacja = null;
         $('#formularz')[0].reset();
+        $('#dataOperacji').val(dzisiejszaData());
         $('#opis, #kwota').removeClass('is-invalid');
         $('#zapiszOperacje').text('Dodaj');
         $('#anulujEdycje').addClass('d-none');
@@ -113,6 +133,15 @@ $(function() {
     $('#filtrTypu, #filtrKategorii, #sortowanie').on('change', function() {
         wyswietlOperacje();
     });
+    $('#filtrMiesiaca').on('change', function() {
+        wyswietlOperacje();
+        obliczPodsumowanie();
+        wyswietlWydatkiKategorie();
+    });
+
+    $('#wyczyscMiesiac').on('click', function() {
+        $('#filtrMiesiaca').val('').trigger('change');
+    });
 
 
 
@@ -137,6 +166,9 @@ $(function() {
     }
 
     for (let operacja of operacjeDoWyswietlenia) {
+        if (!pasujeDoMiesiaca(operacja)) {
+        continue;
+        }
         if (filtrTypu !== '' && operacja.typ !== filtrTypu) {
             continue;
         }
@@ -165,6 +197,13 @@ $(function() {
         wiersz.append($('<td>').text(operacja.opis));
         wiersz.append($('<td>').text(kategoria));
         wiersz.append(komorkaKwoty);
+        let tekstDaty = 'Brak daty';
+
+        if (operacja.data) {
+            tekstDaty = operacja.data.split('-').reverse().join('.');
+        }
+
+        wiersz.append($('<td>').text(tekstDaty));
         let przyciskEdytuj = $('<button>')
         .attr('type', 'button')
         .attr('data-id', operacja.id)
@@ -185,6 +224,9 @@ $(function() {
     let wydatki = 0;
 
     for (let operacja of operacje) {
+        if (!pasujeDoMiesiaca(operacja)) {
+        continue;
+        }
         let grosze = Math.round(operacja.kwota * 100);
 
         if (operacja.typ === 'przychod') {
@@ -218,6 +260,9 @@ $(function() {
     let sumyKategorii = {};
 
     for (let operacja of operacje) {
+        if (!pasujeDoMiesiaca(operacja)) {
+        continue;
+        }
         if (operacja.typ === 'wydatek') {
             let grosze = Math.round(operacja.kwota * 100);
             let kategoria = operacja.kategoria;
@@ -287,6 +332,7 @@ $(function() {
 
         let typ = $('#typ').val();
         let kategoria = $('#kategoria').val();
+        let data = $('#dataOperacji').val();
 
         if (edytowanaOperacja === null) {
             operacje.push({
@@ -294,7 +340,8 @@ $(function() {
                 opis: opis,
                 kwota: kwota,
                 typ: typ,
-                kategoria: kategoria
+                kategoria: kategoria,
+                data: data
             });
 
             nastepneId++;
@@ -303,6 +350,7 @@ $(function() {
             edytowanaOperacja.kwota = kwota;
             edytowanaOperacja.typ = typ;
             edytowanaOperacja.kategoria = kategoria;
+            edytowanaOperacja.data = data;
         }
         zapiszOperacje();
         zakonczEdycje();
@@ -345,6 +393,7 @@ $(function() {
                 $('#kwota').val(operacja.kwota.toFixed(2).replace('.', ','));
                 $('#typ').val(operacja.typ);
                 $('#kategoria').val(operacja.kategoria);
+                $('#dataOperacji').val(operacja.data || dzisiejszaData());
 
                 $('#opis, #kwota').removeClass('is-invalid');
                 $('#zapiszOperacje').text('Zapisz zmiany');
@@ -359,6 +408,7 @@ $(function() {
 
     //anulowanie edycji
     $('#anulujEdycje').on('click', zakonczEdycje);
+    $('#dataOperacji').val(dzisiejszaData());
     wczytajOperacje();
     wyswietlOperacje();
     obliczPodsumowanie();
