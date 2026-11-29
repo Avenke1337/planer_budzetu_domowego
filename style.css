@@ -1,84 +1,274 @@
+/* Tło i główny panel */
 body {
-    background-color: #e8eff7;
-    color: #24344d;
+    background-color: #f0f3fa;
+    color: #19243a;
 }
 
 main.container {
+    width: calc(100% - 24px);
+    max-width: 1120px;
+    padding: 24px;
+    margin-bottom: 24px;
     background-color: white;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border: 1px solid #dde4f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(25, 36, 58, 0.08);
 }
 
-h1 {
-    background-color: #24344d;
+/* Nagłówki */
+main h1 {
+    background-color: #3155d9;
     color: white;
-    padding: 15px;
-    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
-#formularz {
-    background-color: #f2f6fb;
-    padding: 15px;
-    border-radius: 10px;
+main h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
 }
 
-.card {
-    background-color: #eaf2ff;
-    border: 1px solid #c6d5e8;
-    border-radius: 10px;
+/* Formularz i filtry */
+#formularz,
+#wydatkiKategorie {
+    background-color: #f7f9fd;
+    border: 1px solid #dde4f0;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-color: #cbd5e6;
+    border-radius: 9px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #3155d9;
+    box-shadow: 0 0 0 3px rgba(49, 85, 217, 0.18);
+}
+
+/* Przyciski */
+main .btn {
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+main .btn-primary {
+    background-color: #3155d9;
+    border-color: #3155d9;
+}
+
+main .btn-primary:hover,
+main .btn-primary:focus-visible,
+main .btn-primary:active {
+    background-color: #2443b8;
+    border-color: #2443b8;
+}
+
+/* Karty podsumowania */
+main .card {
+    height: 100%;
+    background-color: white;
+    border: 1px solid #dde4f0;
+    border-top: 3px solid #3155d9;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(25, 36, 58, 0.06);
+}
+
+main .card strong {
+    color: #52617b;
+    font-size: 14px;
 }
 
 #sumaPrzychodow,
 #sumaWydatkow,
 #saldo {
-    font-size: 24px;
-    font-weight: bold;
+    margin-top: 6px;
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
-.table th {
-    background-color: #dbe7f5;
-    color: #24344d;
+/* Tabela operacji */
+main .table-responsive {
+    border: 1px solid #dde4f0;
+    border-radius: 12px;
 }
 
-.progress-bar {
-    background-color: #345ba8;
+main .table {
+    margin-bottom: 0;
 }
 
+main .table th {
+    background-color: #edf2ff;
+    color: #293a60;
+    font-size: 14px;
+}
 
-/*tryb ciemny*/
+main .table th,
+main .table td {
+    padding: 12px;
+    vertical-align: middle;
+}
 
+main .table tbody tr:hover td {
+    background-color: #edf2ff;
+    box-shadow: none;
+}
+
+/* Paski wydatków */
+#wydatkiKategorie .progress {
+    height: 8px;
+    margin-top: 6px;
+    background-color: #e0e7f6;
+    border-radius: 10px;
+}
+
+#wydatkiKategorie .progress-bar {
+    background-color: #3155d9;
+    border-radius: 10px;
+}
+
+/* Tryb ciemny */
 [data-bs-theme="dark"] body {
-    background-color: #101723;
-    color: #e8eef7;
+    background-color: #101624;
+    color: #e6ecf8;
 }
 
-[data-bs-theme="dark"] main.container {
-    background-color: #1c2738;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+[data-bs-theme="dark"] main.container,
+[data-bs-theme="dark"] main .card {
+    background-color: #182235;
+    border-color: #35425b;
 }
 
-[data-bs-theme="dark"] h1 {
-    background-color: #111a29;
+[data-bs-theme="dark"] main .card {
+    border-top-color: #7996ff;
+}
+
+[data-bs-theme="dark"] main .card strong {
+    color: #b6c4df;
 }
 
 [data-bs-theme="dark"] #formularz,
-[data-bs-theme="dark"] .card {
-    background-color: #263348;
-    border-color: #41516a;
+[data-bs-theme="dark"] #wydatkiKategorie {
+    background-color: #202c43;
+    border-color: #35425b;
 }
 
-[data-bs-theme="dark"] .table th {
-    background-color: #2d3c53;
-    color: #e8eef7;
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] main .table-responsive {
+    border-color: #465675;
 }
 
-[data-bs-theme="dark"] {
-    --bs-success-rgb: 117, 219, 160;
-    --bs-danger-rgb: 255, 145, 158;
+[data-bs-theme="dark"] main .table th,
+[data-bs-theme="dark"] main .table tbody tr:hover td {
+    background-color: #283754;
+    color: #e6ecf8;
 }
 
-[data-bs-theme="dark"] .progress-bar {
-    background-color: #6c9cff;
+[data-bs-theme="dark"] #wydatkiKategorie .progress {
+    background-color: #35425b;
+}
+
+[data-bs-theme="dark"] #wydatkiKategorie .progress-bar {
+    background-color: #7996ff;
+}
+
+[data-bs-theme="dark"] main .text-success {
+    color: #7ddba5 !important;
+}
+
+[data-bs-theme="dark"] main .text-danger {
+    color: #ff9aa7 !important;
+}
+
+
+.pasek-filtrow {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 4px 8px 10px;
+    background-color: #f3f6fc;
+    border: 1px solid #dde4f0;
+    border-radius: 12px;
+}
+
+.pasek-filtrow .form-label {
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.pasek-filtrow .form-select {
+    min-height: 36px;
+    border-radius: 8px;
+}
+
+.pasek-filtrow .form-select:focus {
+    border-color: #4169e1;
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.2);
+}
+
+[data-bs-theme="dark"] .pasek-filtrow {
+    background-color: #202c43;
+    border-color: #35425b;
+}
+
+[data-bs-theme="dark"] .pasek-filtrow .form-select {
+    background-color: #182235;
+    border-color: #465675;
+    color: #e6ecf8;
+}
+
+.pasek-filtrow .przycisk-filtra {
+    width: 100%;
+    min-width: 145px;
+    min-height: 36px;
+    background-color: white;
+    border: 1px solid #cbd5e6;
+    border-radius: 8px;
+    color: #19243a;
+}
+
+.pasek-filtrow .przycisk-filtra:hover,
+.pasek-filtrow .przycisk-filtra:focus-visible,
+.pasek-filtrow .przycisk-filtra.show {
+    border-color: #4169e1;
+}
+
+.pasek-filtrow .dropdown-menu {
+    min-width: 100%;
+    padding: 5px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.pasek-filtrow .dropdown-item {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.pasek-filtrow .dropdown-item.active {
+    background-color: #3155d9;
+    color: white;
+}
+
+[data-bs-theme="dark"] .pasek-filtrow .przycisk-filtra,
+[data-bs-theme="dark"] .pasek-filtrow .dropdown-menu {
+    background-color: #182235;
+    border-color: #465675;
+    color: #e6ecf8;
 }

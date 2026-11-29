@@ -53,8 +53,62 @@ $(function() {
         $('#zapiszOperacje').text('Dodaj');
         $('#anulujEdycje').addClass('d-none');
     }
+
+    //filtrowanie kategori
+
     $('#filtrKategorii').append($('#kategoria option').clone());
     $('#filtrKategorii').val('');
+    $('#filtrTypu, #filtrKategorii, #sortowanie').each(function() {
+    let pole = $(this);
+    let idPola = pole.attr('id');
+    let idPrzycisku = idPola + 'Dropdown';
+
+    let dropdown = $('<div>').addClass('dropdown');
+    let przycisk = $('<button>')
+        .attr('id', idPrzycisku)
+        .attr('type', 'button')
+        .attr('data-bs-toggle', 'dropdown')
+        .attr('aria-expanded', 'false')
+        .addClass('btn btn-sm dropdown-toggle przycisk-filtra');
+
+    let lista = $('<ul>')
+        .addClass('dropdown-menu')
+        .attr('aria-labelledby', idPrzycisku);
+
+    pole.find('option').each(function() {
+        let wartosc = $(this).val();
+        let opcja = $('<button>')
+            .attr('type', 'button')
+            .attr('data-wartosc', wartosc)
+            .addClass('dropdown-item')
+            .text($(this).text());
+
+        opcja.on('click', function() {
+            pole.val(wartosc).trigger('change');
+        });
+
+        lista.append($('<li>').append(opcja));
+    });
+
+    //odswiezanie dropdown
+
+    function odswiezDropdown() {
+        przycisk.text(pole.find('option:selected').text());
+
+        lista.find('.dropdown-item').each(function() {
+            let wybrana = $(this).attr('data-wartosc') === pole.val();
+            $(this).toggleClass('active', wybrana);
+            $(this).attr('aria-pressed', String(wybrana));
+        });
+    }
+
+        dropdown.append(przycisk, lista);
+        pole.after(dropdown).addClass('d-none');
+        $('label[for="' + idPola + '"]').attr('for', idPrzycisku);
+
+        pole.on('change', odswiezDropdown);
+        odswiezDropdown();
+    });
 
     $('#filtrTypu, #filtrKategorii, #sortowanie').on('change', function() {
         wyswietlOperacje();
