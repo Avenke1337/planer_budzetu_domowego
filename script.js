@@ -143,6 +143,11 @@ $(function() {
         $('#filtrMiesiaca').val('').trigger('change');
     });
 
+    $('#wyczyscFiltry').on('click', function() {
+    $('#filtrTypu, #filtrKategorii, #sortowanie').val('').trigger('change');
+    $('#filtrMiesiaca').val('').trigger('change');
+    });
+
 
     //limit
 
@@ -278,6 +283,21 @@ $(function() {
         wiersz.append($('<td>').append(przyciskEdytuj, przyciskUsun));
 
         $('#listaOperacji').append(wiersz);
+    }
+
+    if ($('#listaOperacji').children().length === 0) {
+    let komunikat = 'Brak operacji pasujących do filtrów.';
+
+    if (operacje.length === 0) {
+        komunikat = 'Dodaj pierwszą operację.';
+    }
+
+    let komorka = $('<td>')
+        .attr('colspan', 5)
+        .addClass('text-center text-body-secondary py-4')
+        .text(komunikat);
+
+    $('#listaOperacji').append($('<tr>').append(komorka));
     }
 }
 

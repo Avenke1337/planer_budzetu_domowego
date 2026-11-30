@@ -272,3 +272,10 @@ main .table tbody tr:hover td {
     border-color: #465675;
     color: #e6ecf8;
 }
+
+.pasek-filtrow .przycisk-filtra,
+.pasek-filtrow #filtrMiesiaca,
+.pasek-filtrow #wyczyscMiesiac,
+.pasek-filtrow #wyczyscFiltry {
+    height: 36px;
+}
