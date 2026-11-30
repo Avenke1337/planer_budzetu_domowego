@@ -144,6 +144,72 @@ $(function() {
     });
 
 
+    //limit
+
+    function wyswietlLimit(wydatki) {
+    let miesiac = $('#filtrMiesiaca').val();
+    let pasek = $('#pasekLimitu');
+
+    if (miesiac === '') {
+        $('#panelLimitu').addClass('d-none');
+        $('#limitInfo').text('Wybierz miesiąc w filtrze pod spodem.');
+        return;
+    }
+
+    $('#panelLimitu').removeClass('d-none');
+
+    let limit = Number(localStorage.getItem('limitBudzetu-' + miesiac));
+    pasek.removeClass('bg-danger').css('width', '0%');
+
+    if (limit <= 0) {
+        $('#limitInfo').text('Brak limitu dla miesiąca ' + miesiac + '.');
+        return;
+    }
+
+    let procent = Math.min(wydatki / limit * 100, 100);
+    let wydanoTekst = (wydatki / 100).toFixed(2).replace('.', ',');
+    let limitTekst = (limit / 100).toFixed(2).replace('.', ',');
+    let komunikat = 'Wydano ' + wydanoTekst + ' zł z ' + limitTekst + ' zł.';
+
+    if (wydatki > limit) {
+        let nadwyzka = ((wydatki - limit) / 100).toFixed(2).replace('.', ',');
+        komunikat += ' Przekroczono limit o ' + nadwyzka + ' zł.';
+        pasek.addClass('bg-danger');
+    }
+
+        $('#limitInfo').text(komunikat);
+        pasek.css('width', procent + '%');
+    }
+
+    $('#formularzLimitu').on('submit', function(event) {
+        event.preventDefault();
+
+        let miesiac = $('#filtrMiesiaca').val();
+
+        if (miesiac === '') {
+            return;
+        }
+
+        let tekst = $('#kwotaLimitu').val().trim().replace(',', '.');
+        let limit = Math.round(Number(tekst) * 100);
+        let poprawnyFormat = /^\d+(\.\d{1,2})?$/.test(tekst);
+
+        if (!poprawnyFormat || !Number.isSafeInteger(limit) || limit <= 0) {
+            $('#bladLimitu').text('Wpisz kwotę większą od 0, maks. 2 miejsca po przecinku.');
+            return;
+        }
+
+        localStorage.setItem('limitBudzetu-' + miesiac, String(limit));
+        $('#bladLimitu').text('');
+        this.reset();
+        obliczPodsumowanie();
+    });
+
+    $('#filtrMiesiaca').on('change', function() {
+        $('#formularzLimitu')[0].reset();
+        $('#bladLimitu').text('');
+    });
+
 
     //wyswietlanie operacji + sortowanie
 
@@ -249,6 +315,7 @@ $(function() {
     } else if (saldo < 0) {
         $('#saldo').addClass('text-danger');
     }
+    wyswietlLimit(wydatki);
 }
 
 
@@ -416,14 +483,33 @@ $(function() {
 
     //tryb jasny/ciemny
 
-        $('#zmienMotyw').on('click', function() {
-        if ($('html').attr('data-bs-theme') === 'dark') {
-            $('html').attr('data-bs-theme', 'light');
-            $(this).text('🌙 Tryb ciemny');
+        function ustawMotyw(motyw) {
+        $('html').attr('data-bs-theme', motyw);
+
+        if (motyw === 'dark') {
+            $('#zmienMotyw').text('☀️ Tryb jasny');
         } else {
-            $('html').attr('data-bs-theme', 'dark');
-            $(this).text('☀️ Tryb jasny');
+            $('#zmienMotyw').text('🌙 Tryb ciemny');
         }
+    }
+
+    let zapisanyMotyw = localStorage.getItem('motywStrony');
+
+    if (zapisanyMotyw === 'light') {
+        ustawMotyw('light');
+    } else {
+        ustawMotyw('dark');
+    }
+
+    $('#zmienMotyw').on('click', function() {
+        let nowyMotyw = 'dark';
+
+        if ($('html').attr('data-bs-theme') === 'dark') {
+            nowyMotyw = 'light';
+        }
+
+        ustawMotyw(nowyMotyw);
+        localStorage.setItem('motywStrony', nowyMotyw);
     });
 });
 

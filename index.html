@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-bs-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planer budżetu domowego</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <main class="container mt-4">
         <div class="text-end mb-2">
@@ -23,8 +24,8 @@
             <div class="row">
                 <div class="col-12 col-md-6 mb-3">
                     <label for="opis" class="form-label">Opis</label>
-                    <input type="text" id="opis" class="form-control"placeholder="np. Zakupy spożywcze">
-                        <div class="invalid-feedback">Wpisz opis operacji.</div>
+                    <input type="text" id="opis" class="form-control" placeholder="np. Zakupy spożywcze">
+                    <div class="invalid-feedback">Wpisz opis operacji.</div>
                 </div>
 
                 <div class="col-12 col-md-6 mb-3">
@@ -93,6 +94,33 @@
                 </div>
             </div>
         </div>
+        <section class="card p-3 mb-3">
+        <h2>Limit wydatków</h2>
+
+        <p id="limitInfo" class="mb-2">
+            Wybierz miesiąc w filtrze pod spodem.
+        </p>
+
+        <div id="panelLimitu" class="d-none">
+            <form id="formularzLimitu" class="mb-3">
+                <label for="kwotaLimitu" class="form-label">Limit (zł)</label>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <input type="text" id="kwotaLimitu" inputmode="decimal"
+                        class="form-control w-auto" placeholder="np. 500">
+                    <button type="submit" class="btn btn-primary">
+                        Zapisz limit
+                    </button>
+                </div>
+
+                <p id="bladLimitu" class="text-danger mb-0 mt-1" role="alert"></p>
+            </form>
+
+            <div class="progress">
+                <div id="pasekLimitu" class="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+    </section>
         <h2 class="mt-4">Operacje</h2>
         <div class="row g-2 mb-3 pasek-filtrow">
             <div class="col-auto">
@@ -110,7 +138,7 @@
                     <option value="">Wszystkie kategorie</option>
                 </select>
             </div>
-            
+
             <div class="col-auto">
                 <label for="sortowanie" class="form-label">Sortowanie po kwocie</label>
                 <select id="sortowanie" class="form-select form-select-sm">
@@ -120,17 +148,17 @@
                 </select>
             </div>
             <div class="col-auto">
-            <label for="filtrMiesiaca" class="form-label">Miesiąc</label>
+                <label for="filtrMiesiaca" class="form-label">Miesiąc</label>
 
                 <div class="d-flex flex-wrap gap-2">
                     <input type="month" id="filtrMiesiaca" class="form-control form-control-sm w-auto">
 
                     <button type="button" id="wyczyscMiesiac" class="btn btn-outline-secondary btn-sm">
-                            Wszystkie miesiące
+                        Wszystkie miesiące
                     </button>
                 </div>
             </div>
-    </div>
+        </div>
 
         <div class="table-responsive">
             <table class="table table-striped">
@@ -147,12 +175,13 @@
             </table>
         </div>
         <h2 class="mt-4">Wydatki według kategorii</h2>
-            <div id="wydatkiKategorie">
-                <p>Brak wydatków.</p>
-            </div>
+        <div id="wydatkiKategorie">
+            <p>Brak wydatków.</p>
+        </div>
     </main>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>

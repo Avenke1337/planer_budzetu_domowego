@@ -5,7 +5,7 @@ body {
 }
 
 main.container {
-    width: calc(100% - 24px);
+    width: 96%;
     max-width: 1120px;
     padding: 24px;
     margin-bottom: 24px;
