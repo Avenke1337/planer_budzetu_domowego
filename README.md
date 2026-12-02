@@ -1,3 +1,6 @@
+# Aplikacja jest na github pages aby Pan Profesor nie musiał nic pobierać :)
+
+
 # Planer budżetu domowego
 
 Aplikacja do śledzenia przychodów i wydatków, sprawdzania salda oraz pilnowania miesięcznego limitu wydatków.
