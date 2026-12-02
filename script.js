@@ -170,6 +170,7 @@ $(function() {
         $('#limitInfo').text('Brak limitu dla miesiąca ' + miesiac + '.');
         return;
     }
+    $('#procentLimitu').text('');
 
     let procent = Math.min(wydatki / limit * 100, 100);
     let wydanoTekst = (wydatki / 100).toFixed(2).replace('.', ',');
@@ -184,6 +185,7 @@ $(function() {
 
         $('#limitInfo').text(komunikat);
         pasek.css('width', procent + '%');
+        $('#procentLimitu').text(Math.round(wydatki / limit * 100) + '%');
     }
 
     $('#formularzLimitu').on('submit', function(event) {
@@ -383,9 +385,12 @@ $(function() {
 
         let opis = $('<div>').text($(this).text() + ' — ' + kwota + ' (' + procentTekst + ')');
         let pasek = $('<div>').addClass('progress-bar').css('width', procent + '%');
-        let tloPaska = $('<div>').addClass('progress mb-3')
+        let etykieta = $('<span>').addClass('procent-paska').text(procentTekst);
+
+        let tloPaska = $('<div>')
+            .addClass('progress mb-3 pasek-z-procentem')
             .attr('aria-hidden', 'true')
-            .append(pasek);
+            .append(pasek, etykieta);
 
         $('#wydatkiKategorie').append(opis, tloPaska);
     });

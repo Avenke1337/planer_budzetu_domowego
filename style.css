@@ -279,3 +279,27 @@ main .table tbody tr:hover td {
 .pasek-filtrow #wyczyscFiltry {
     height: 36px;
 }
+
+
+.progress.pasek-z-procentem,
+#wydatkiKategorie .progress.pasek-z-procentem {
+    position: relative;
+    height: 22px;
+}
+
+.procent-paska {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 6px;
+    border-radius: 4px;
+    background-color: #182235;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.procent-paska:empty {
+    display: none;
+}
